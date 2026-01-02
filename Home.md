@@ -32,6 +32,13 @@ Here you can see the synchronous 20/60 drive wheels attached to a roughly 6 inch
 ## Programming
 So far I have figured out how to set the WLED server name in the `platform_override.ini` file, and set the WiFi SSID and PASS in the "my_config.h" files.
 
+#### 2026-01-01
+I have backed up the truck so to speak - just a bit. I still need a better way to handle source control. I want to be able to update the wled code from the upstream, but after three months, I managed to create a big mess. At this time i have a new branch halloween-spidey and have made some configuration changes to avoid changing ".gitignore" so I don't get conflicts there. My local wifi details and "server name" settings are now in the "platformio_override.ini" file. I have learned that in order to pull in changes from this file, VS Code must be restarted.
+
+I have also learned that by default, when wled is powered off, the motor pins are tured off so that is helpful.
+
+### Next steps
+
 My Next step is to figure out how I want to control this device. Some key elements that I will need for this to work as expected:
 
 1. Poweroff and Power on controled by the WLED app. This means that all lights, movements, and sounds will stop (the wled interface will need to continue working as with a standard wled controled device.)
