@@ -37,6 +37,25 @@ I have backed up the truck so to speak - just a bit. I still need a better way t
 
 I have also learned that by default, when wled is powered off, the motor pins are tured off so that is helpful.
 
+#### 2026-01-02
+Today saw a major breaktrhough! The mechanisim is working. There are several issues remaining to overcome, but the minimum viable product has been achieved. Here are the details:
+
+* The "Usermod" interface in in the WLED app shows numerous settings:
+    * Enabled
+    * SwitchPin
+    * 4 "Pin" selectors, needs UI cleanup
+    * PositionA (defaults to 0)
+    * PositionB (defaults to 200)
+    * MaxSpeed (defaults to 1000)
+    * Acceleration (defaults to 500)
+* The stepper motor setup fails with the default configuration because one of the pins I used for the stepper motor (D3/GPIO0) is the default for the button or the data pin. Update the LED config settings and the motor responds to the button input.
+* The code for the module is almost entirely AI generated. I'm really satisfied by the result. Here are some of the challenges that were presented
+    * I was working with the "main" branch for WLED, which uses a different approach for regestering and activating user mods. It appeared to be unstable as the UI would not load reliably. I could see the new usermod settings, but any attempt to save them or even just go back to the main screen would cause the unit to crash. 
+    * I restarted the project from the "v0.15.3" tag. Unfortunately, this required editing "core" files, in particular "./wled00/usermods_list.cpp". A second problem is that this method also requires the usermod to be contained in a single "*.h" (header) file.
+    * Including the "AccelStepper" library in the project was a challenge. Attempting to use the PIO interface resulted in a full rewrite of the "platformio.ini" file. There is a library.json file that PIO appears to use, but I also needed to add it to the "platformio_override.ini" file as a lib_deps entry. The AI generated code did not include the library.json file, but not the changes to the platformio files. Oddly, it choose an outdated AccelStepper library that appears to no longer exist.
+
+* The usermod does not respect the main WLED device power state, and builtin led no longer turns off when the device is powered off.
+
 ### Next steps
 
 My Next step is to figure out how I want to control this device. Some key elements that I will need for this to work as expected:
